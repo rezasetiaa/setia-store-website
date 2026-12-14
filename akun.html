@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akun Pelanggan — SETIA STORE</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23fff' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+<!-- Masuk / daftar -->
+<div class="auth-shell hidden" id="authView">
+  <div class="auth-art">
+    <a href="index.html" class="eyebrow" style="color:#555;text-decoration:none" id="authBrand">← SETIA STORE</a>
+    <div><div class="eyebrow" style="color:#777;margin-bottom:18px">Akun pelanggan</div><h1 class="display">Semua pesananmu,<br><em>di satu tempat.</em></h1></div>
+    <p class="art-foot" style="color:#555;max-width:380px;line-height:1.7;margin:0">Pantau status pesanan, unggah bukti pembayaran, dan beri ulasan setelah pesanan selesai.</p>
+  </div>
+  <div class="auth-form">
+    <div class="tabs" id="authTabs" role="tablist">
+      <button type="button" class="active" data-auth="login">Masuk</button>
+      <button type="button" data-auth="register">Daftar</button>
+      <button type="button" data-auth="forgot">Lupa password</button>
+    </div>
+    <div id="authMsg"></div>
+    <form id="loginForm" data-form="login">
+      <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" required autocomplete="current-password"></div>
+      <button class="btn solid block" type="submit">Masuk</button>
+    </form>
+    <form id="registerForm" data-form="register" class="hidden">
+      <div class="field"><label for="rName">Nama lengkap</label><input id="rName" required maxlength="100" autocomplete="name"></div>
+      <div class="field"><label for="rPhone">No. WhatsApp</label><input id="rPhone" required maxlength="25" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></div>
+      <div class="field"><label for="rEmail">Email</label><input id="rEmail" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="rPass">Password (min. 8 karakter)</label><input id="rPass" type="password" required minlength="8" autocomplete="new-password"></div>
+      <button class="btn solid block" type="submit">Buat akun</button>
+      <p class="hint" style="margin-top:12px">Pesanan lama yang memakai email yang sama otomatis masuk ke akunmu setelah email terverifikasi.</p>
+    </form>
+    <form id="forgotForm" data-form="forgot" class="hidden">
+      <div class="field"><label for="fEmail">Email akun</label><input id="fEmail" type="email" required autocomplete="email"></div>
+      <button class="btn solid block" type="submit">Kirim tautan reset</button>
+    </form>
+    <form id="resetForm" data-form="reset" class="hidden">
+      <p class="muted" style="margin-top:0">Masukkan password baru untuk akunmu.</p>
+      <div class="field"><label for="nPass">Password baru (min. 8 karakter)</label><input id="nPass" type="password" required minlength="8" autocomplete="new-password"></div>
+      <button class="btn solid block" type="submit">Simpan password</button>
+    </form>
+    <p class="small muted" style="margin-top:26px"><a href="index.html">← Kembali ke toko</a></p>
+  </div>
+</div>
+
+<!-- Dashboard customer -->
+<div class="dash hidden" id="appView">
+  <aside class="side" id="side">
+    <a class="brand" href="index.html" id="sideBrand"><span class="brand-mark">SS</span><span><b>SETIA STORE</b><small>AKUN SAYA</small></span></a>
+    <nav class="nav-list" id="nav">
+      <button type="button" class="active" data-panel="home"><span class="ico">◐</span>Ringkasan</button>
+      <button type="button" data-panel="orders"><span class="ico">▤</span>Pesanan saya</button>
+      <button type="button" data-panel="reviews"><span class="ico">☆</span>Ulasan saya</button>
+      <button type="button" data-panel="profile"><span class="ico">◯</span>Profil & keamanan</button>
+    </nav>
+    <div class="side-foot">
+      <a class="btn ghost sm hidden" href="admin.html" id="adminLink">Dashboard admin</a>
+      <a class="btn ghost sm" href="index.html">Belanja</a>
+      <button class="btn sm" type="button" id="logoutBtn">Keluar</button>
+      <span id="whoami" style="word-break:break-all"></span>
+    </div>
+  </aside>
+  <div>
+    <div class="mobile-top"><button class="icon-btn" type="button" id="menuBtn" aria-label="Menu">☰</button><b class="display">Akun saya</b><a class="icon-btn" href="index.html" aria-label="Toko" style="text-decoration:none">⌂</a></div>
+    <main class="main">
+      <section class="panel active" id="p-home">
+        <div class="topbar"><div><h1 id="greet">Halo</h1><div class="sub">Ringkasan aktivitas belanjamu.</div></div><div class="actions"><a class="btn solid" href="index.html#katalog">Belanja lagi</a></div></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="cols">
+          <div class="card"><h3>Pesanan terbaru</h3><div id="recentOrders"></div></div>
+          <div class="card"><h3>Butuh tindakan</h3><div id="todo"></div></div>
+        </div>
+      </section>
+      <section class="panel" id="p-orders">
+        <div class="topbar"><div><h1>Pesanan saya</h1><div class="sub">Klik pesanan untuk detail, bukti bayar, dan riwayat status.</div></div><div class="actions"><button class="btn ghost sm" type="button" data-reload>↻ Muat ulang</button></div></div>
+        <div class="filters">
+          <select class="input" id="oFilter"><option value="">Semua status</option><option value="active">Sedang berjalan</option><option value="Selesai">Selesai</option><option value="Dibatalkan">Dibatalkan</option></select>
+          <input class="input grow" id="oSearch" placeholder="Cari nomor pesanan atau produk…">
+        </div>
+        <div class="order-list" id="orderList"></div>
+      </section>
+      <section class="panel" id="p-reviews">
+        <div class="topbar"><div><h1>Ulasan saya</h1><div class="sub">Beri ulasan untuk produk dari pesanan yang sudah selesai.</div></div></div>
+        <div class="card" style="margin-bottom:18px"><h3>Menunggu ulasan</h3><div id="pendingReviews"></div></div>
+        <div class="card"><h3>Ulasan terkirim</h3><div id="myReviews"></div></div>
+      </section>
+      <section class="panel" id="p-profile">
+        <div class="topbar"><div><h1>Profil & keamanan</h1><div class="sub">Data ini dipakai otomatis saat checkout.</div></div></div>
+        <div class="cols-2">
+          <form class="card" id="profileForm">
+            <h3>Data diri</h3>
+            <div class="field"><label for="pName">Nama lengkap</label><input id="pName" maxlength="100" required></div>
+            <div class="field"><label for="pPhone">No. WhatsApp</label><input id="pPhone" maxlength="25" inputmode="tel"></div>
+            <div class="field"><label for="pEmail">Email</label><input id="pEmail" disabled></div>
+            <div class="field"><label for="pAddress">Alamat pengiriman</label><textarea id="pAddress" maxlength="1000"></textarea></div>
+            <button class="btn solid" type="submit">Simpan profil</button>
+          </form>
+          <form class="card" id="passForm">
+            <h3>Ganti password</h3>
+            <div class="field"><label for="pPass1">Password baru (min. 8 karakter)</label><input id="pPass1" type="password" minlength="8" required autocomplete="new-password"></div>
+            <div class="field"><label for="pPass2">Ulangi password baru</label><input id="pPass2" type="password" minlength="8" required autocomplete="new-password"></div>
+            <button class="btn solid" type="submit">Ganti password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-hidden="true"><div class="modal-box wide" id="orderModalBox"></div></div>
+<div class="loading" id="bootLoading"><span class="spinner"></span></div>
+
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/account.js"></script>
+</body>
+</html>
